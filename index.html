@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mioto Lash Pro</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div id="loginScreen" class="screen">
+  <h1>Mioto Lash Pro</h1>
+
+  <input type="text" id="username" placeholder="Usuário">
+  <input type="password" id="password" placeholder="Senha">
+
+  <label class="remember">
+    <input type="checkbox" id="rememberMe">
+    Lembrar de mim
+  </label>
+
+  <button onclick="login()">Entrar</button>
+</div>
+
+<div id="appScreen" class="screen hidden">
+  <header>
+    <h2>Painel</h2>
+    <button onclick="logout()">Sair</button>
+  </header>
+
+  <button onclick="showNewClient()">➕ Novo Cliente</button>
+  <button onclick="showClients()">📂 Histórico</button>
+
+  <div id="content"></div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>
